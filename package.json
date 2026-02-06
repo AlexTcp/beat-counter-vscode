@@ -1,0 +1,121 @@
+{
+  "name": "beat-counter",
+  "displayName": "Beat Counter",
+  "description": "Play MP3 files and count beats to help with rhythm-based level scripting",
+  "version": "1.0.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:beatCounterView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "beatCounter",
+          "title": "Beat Counter",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "beatCounter": [
+        {
+          "type": "webview",
+          "id": "beatCounterView",
+          "name": "Beat Counter"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "beatCounter.openFile",
+        "title": "Beat Counter: Open Audio File"
+      },
+      {
+        "command": "beatCounter.play",
+        "title": "Beat Counter: Play"
+      },
+      {
+        "command": "beatCounter.pause",
+        "title": "Beat Counter: Pause"
+      },
+      {
+        "command": "beatCounter.stop",
+        "title": "Beat Counter: Stop"
+      },
+      {
+        "command": "beatCounter.setBPM",
+        "title": "Beat Counter: Set BPM"
+      },
+      {
+        "command": "beatCounter.seekToBeat",
+        "title": "Beat Counter: Seek to Beat"
+      },
+      {
+        "command": "beatCounter.addBeatMarker",
+        "title": "Beat Counter: Add Case at Current Beat"
+      },
+      {
+        "command": "beatCounter.createBeatFile",
+        "title": "Beat Counter: Create New Beat File"
+      },
+      {
+        "command": "beatCounter.showPanel",
+        "title": "Beat Counter: Show Control Panel"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "beatCounter.play",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "beatCounter.pause",
+        "key": "ctrl+alt+space",
+        "mac": "cmd+alt+space"
+      },
+      {
+        "command": "beatCounter.addBeatMarker",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b"
+      }
+    ],
+    "configuration": {
+      "title": "Beat Counter",
+      "properties": {
+        "beatCounter.defaultBPM": {
+          "type": "number",
+          "default": 128,
+          "description": "Default BPM for new audio files"
+        },
+        "beatCounter.beatOffset": {
+          "type": "number",
+          "default": 0,
+          "description": "Offset in milliseconds for beat alignment"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2"
+  }
+}
